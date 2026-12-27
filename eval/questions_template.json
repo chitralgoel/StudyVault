@@ -1,0 +1,22 @@
+{
+  "dataset_version": "my-study-eval-v1",
+  "corpus": [
+    {"filename": "OS - Unit 3 Combined Notes.pdf", "document_id": "PASTE_64_CHARACTER_DOCUMENT_ID_HERE"}
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "REPLACE with your answerable question",
+      "answerable": true,
+      "expected_pages": [{"filename": "OS - Unit 3 Combined Notes.pdf", "page": 1}],
+      "expected_answer": "Optional: a brief reference answer"
+    },
+    {
+      "id": "Q16",
+      "question": "REPLACE with your unanswerable question",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null
+    }
+  ]
+}

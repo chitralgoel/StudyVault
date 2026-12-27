@@ -30,10 +30,14 @@ class LocalOllama:
         self.settings = settings
         self.transport = transport
 
-    def generate(self, prompt: str, model: Model | None = None) -> Generation:
+    def generate(self, prompt: str, model: Model | None = None, *,
+                 response_format: dict | None = None, output_tokens: int | None = None) -> Generation:
         model = model or self.settings.model
         if model not in MODELS:
             raise OllamaError(400, "Only approved local models are supported.")
+        max_tokens = self.settings.num_predict if output_tokens is None else output_tokens
+        if not 1 <= max_tokens < self.settings.num_ctx:
+            raise OllamaError(400, "Invalid generation token budget.")
         body = {
             "model": model,
             "prompt": prompt,
@@ -41,10 +45,12 @@ class LocalOllama:
             "think": False,
             "options": {
                 "num_ctx": self.settings.num_ctx,
-                "num_predict": self.settings.num_predict,
+                "num_predict": max_tokens,
                 "temperature": 0,
             },
         }
+        if response_format is not None:
+            body["format"] = response_format
         started = time.perf_counter()
         try:
             # Fixed loopback endpoint, no proxy, redirects, credentials, or cloud fallback.

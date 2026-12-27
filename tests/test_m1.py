@@ -44,7 +44,7 @@ class M1Tests(unittest.TestCase):
 
     def test_default_model(self):
         def reply(request):
-            self.assertEqual(json.loads(request.content)["model"], "qwen3:4b")
+            self.assertEqual(json.loads(request.content)["model"], "qwen3.5:4b")
             return httpx.Response(200, json={"response":"Hello", "done":True})
         with self.client(reply) as c:
             self.assertEqual(c.post("/api/model-test", json={"prompt":"Hello"}).status_code, 200)
@@ -62,7 +62,7 @@ class M1Tests(unittest.TestCase):
         with self.client(lambda req: httpx.Response(404)) as c:
             r = c.post("/api/model-test", json={"prompt":"Hello"})
             self.assertEqual(r.status_code, 503)
-            self.assertIn("ollama pull qwen3:4b", r.json()["detail"])
+            self.assertIn("ollama pull qwen3.5:4b", r.json()["detail"])
 
     def test_connection_error(self):
         def fail(req):

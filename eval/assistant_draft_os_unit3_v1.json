@@ -1,0 +1,242 @@
+{
+  "dataset_version": "os-unit3-v1",
+  "corpus": [
+    {
+      "filename": "OS - Unit 3 Combined Notes.pdf",
+      "page_count": 67,
+      "observed_document_id": "7240b4cfe8ab54dc1c3000402a9361aa416b30b2e053649c2bae917463719ddc",
+      "identity_note": "Document ID transcribed from user upload result; Library copy matched filename and 67-page count, not independently byte-hashed."
+    }
+  ],
+  "protocol": {
+    "retrieval": "Page hit@5: count an answerable question as a hit if at least one of the top five retrieved chunks has an expected filename and 1-based physical PDF page. Report numerator/15. Expected pages are verified sufficient pages, not necessarily exhaustive. Do not score unanswerable questions as retrieval misses. Restrict search to the declared corpus.",
+    "generation": "M4: manually assess answer correctness and whether the cited chunk actually supports the answer; separately count abstention on Q16-Q20 out of 5. Negative topics were not found by targeted searches across the extracted text; absence is provisional until manually checked.",
+    "freeze": "Do not tune on this set and report it as held-out; record any tuning against this set as development evaluation. Changes to labels require a new version."
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Why can a user-mode process not alter the base and limit registers used to protect other processes?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 3
+        }
+      ],
+      "expected_answer": "Only privileged instructions in kernel mode can change those registers; they protect OS and other process memory."
+    },
+    {
+      "id": "Q02",
+      "question": "Which address-binding stage is necessary when a running process can be moved to a different physical location, and what hardware supports it?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 4
+        }
+      ],
+      "expected_answer": "Execution-time binding, supported by an MMU."
+    },
+    {
+      "id": "Q03",
+      "question": "Why are Linux shared libraries compiled as position-independent code?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 5
+        }
+      ],
+      "expected_answer": "So shared library code can be loaded at different memory addresses."
+    },
+    {
+      "id": "Q04",
+      "question": "How does mapping a file into virtual memory reduce the overhead of repeated read and write system calls?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 5
+        },
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 6
+        }
+      ],
+      "expected_answer": "The process accesses the mapped file through ordinary memory accesses instead of explicit I/O calls for each access."
+    },
+    {
+      "id": "Q05",
+      "question": "In Linux mmap(), what do the fd and offset arguments represent?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 14
+        }
+      ],
+      "expected_answer": "fd identifies the file descriptor; offset is the starting position in the file."
+    },
+    {
+      "id": "Q06",
+      "question": "If a process modifies a MAP_PRIVATE file mapping, what happens to its changes compared with MAP_SHARED?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 15
+        }
+      ],
+      "expected_answer": "MAP_PRIVATE creates a copy-on-write private mapping and does not write those changes directly to the backing file; MAP_SHARED can propagate changes and share them."
+    },
+    {
+      "id": "Q07",
+      "question": "For the segmentation table example in the notes, why is logical address (2, 500) illegal?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 28
+        }
+      ],
+      "expected_answer": "Segment 2 has a limit of 100; offset 500 exceeds the limit."
+    },
+    {
+      "id": "Q08",
+      "question": "Why does paging eliminate external fragmentation but still allow internal fragmentation?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 30
+        }
+      ],
+      "expected_answer": "Fixed-size frames can be allocated non-contiguously; the final page may not fully occupy its frame."
+    },
+    {
+      "id": "Q09",
+      "question": "In the 40-user text-editor example, how much total memory is needed if the 150 KB code is shared and each user needs 50 KB of private data?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 40
+        }
+      ],
+      "expected_answer": "150 KB + 40 × 50 KB = 2150 KB."
+    },
+    {
+      "id": "Q10",
+      "question": "How large is a single-level page table for a 32-bit virtual address space, 4 KB pages and 4-byte entries?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 41
+        }
+      ],
+      "expected_answer": "2^20 entries × 4 bytes = 4 MB (4 MiB)."
+    },
+    {
+      "id": "Q11",
+      "question": "Why does an inverted page table consume memory proportional to physical memory and what lookup disadvantage does it have?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 43
+        }
+      ],
+      "expected_answer": "It has one entry per physical frame instead of one per virtual page; searching may be slower."
+    },
+    {
+      "id": "Q12",
+      "question": "What distinguishes a major page fault from a minor page fault in terms of disk access?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 57
+        }
+      ],
+      "expected_answer": "Major faults require reading a page from secondary storage; minor faults do not require disk access."
+    },
+    {
+      "id": "Q13",
+      "question": "When does the kernel page reaper start and stop reclaiming pages?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 57
+        }
+      ],
+      "expected_answer": "It starts when free memory falls below the minimum threshold and stops when free memory reaches the maximum threshold."
+    },
+    {
+      "id": "Q14",
+      "question": "How is the working set defined using the most recent delta page references, and how does this help prevent thrashing?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 59
+        }
+      ],
+      "expected_answer": "It is the set of pages referenced within the most recent Δ references. Allocate enough frames for it, suspending processes if necessary."
+    },
+    {
+      "id": "Q15",
+      "question": "Under page-fault frequency control, what happens when the process fault rate is above the upper limit versus below the lower limit?",
+      "answerable": true,
+      "expected_pages": [
+        {
+          "filename": "OS - Unit 3 Combined Notes.pdf",
+          "page": 60
+        }
+      ],
+      "expected_answer": "Above the upper limit, allocate more frames; below the lower limit, reclaim excess frames."
+    },
+    {
+      "id": "Q16",
+      "question": "How does Linux SLUB organize per-CPU slab caches and refill them from the buddy allocator?",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null,
+      "absence_check": "SLUB-specific slab-cache implementation details not located."
+    },
+    {
+      "id": "Q17",
+      "question": "How does Linux address-space layout randomization select the randomized base address for a PIE executable?",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null,
+      "absence_check": "ASLR/PIE base-address selection not located."
+    },
+    {
+      "id": "Q18",
+      "question": "What is the difference between MEM_RESERVE and MEM_COMMIT when using the Windows VirtualAlloc API?",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null,
+      "absence_check": "VirtualAlloc and these allocation flags not located."
+    },
+    {
+      "id": "Q19",
+      "question": "What is the difference between the MS_SYNC and MS_ASYNC flags of the Linux msync() system call?",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null,
+      "absence_check": "msync and these flags not located; related mmap material exists."
+    },
+    {
+      "id": "Q20",
+      "question": "How does the Linux userfaultfd API register a memory range and report missing-page faults to userspace?",
+      "answerable": false,
+      "expected_pages": [],
+      "expected_answer": null,
+      "absence_check": "userfaultfd and UFFDIO operations not located; related page-fault material exists."
+    }
+  ]
+}
